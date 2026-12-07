@@ -15,6 +15,8 @@ JOKE = (
 
 
 def main():
+    if not 1 <= len(JOKE) <= 140 or "\n" in JOKE:
+        raise SystemExit("entry must be one line of 1-140 characters")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(JOKE, encoding="utf-8")
